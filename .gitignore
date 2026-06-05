@@ -1,3 +1,5 @@
 twitch_tokens.json
 Backup1/
 design/
+__pycache__/
+*.pyc
