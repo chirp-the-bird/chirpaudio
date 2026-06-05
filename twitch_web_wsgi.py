@@ -32,6 +32,7 @@ STATIC_ASSETS = {
 VERSION_FILE = os.path.join(BASE_DIR, "VERSION")
 AUDIT_LOG_FILE = os.path.join(BASE_DIR, "activity_audit.jsonl")
 AUDIOTEST_ERROR_LOG_FILE = os.path.join(BASE_DIR, "audiotest_error.jsonl")
+FAVICON_BASE_URL = (os.environ.get("CHIRP_FAVICON_BASE_URL") or "https://www.chirpthebird.com").strip().rstrip("/")
 
 if os.name == "nt":
     import msvcrt
@@ -309,6 +310,10 @@ def render_html():
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <meta name="color-scheme" content="dark" />
+<link rel="icon" type="image/png" sizes="16x16" href="__FAVICON_BASE_URL__/icon16.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="__FAVICON_BASE_URL__/icon32.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="__FAVICON_BASE_URL__/icon48.png" />
+<link rel="apple-touch-icon" sizes="128x128" href="__FAVICON_BASE_URL__/icon128.png" />
 <title>Twitch Audio Test</title>
 <meta name="description" content="Audio analysis tool for Twitch streamers." />
 
@@ -939,7 +944,7 @@ window.addEventListener('resize', () => {
 });
 </script>
 </body>
-</html>'''.replace("__APP_VERSION__", APP_VERSION)
+</html>'''.replace("__APP_VERSION__", APP_VERSION).replace("__FAVICON_BASE_URL__", FAVICON_BASE_URL)
 
 
 def application(environ, start_response):

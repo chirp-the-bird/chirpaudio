@@ -30,6 +30,24 @@ Added:
 
 ---
 
+## [1.0.7] - 2026-06-05
+
+Added:
+- Added local file analysis mode in `twitch_audio_test.py` for offline development and calibration.
+- Added optional audio quality diagnostics covering clipping evidence, flat-top limiting behavior, limiter pressure, stereo balance, and phase cancellation.
+- Added analysis reference documentation in `AUDIO_ANALYSIS.md` and an Audacity-oriented validation guide in `TEST_PLAN.md`.
+- Added local audio fixture files under `tests/` for validating analyzer metrics and heuristics.
+
+Changed:
+- Updated `README.md` to document token regeneration, local file analysis mode, quality-analysis usage, and the new reference/test-plan documents.
+- Updated `twitch_web_wsgi.py` to support configurable favicon asset URLs.
+- VERSION updated to 1.0.7.
+
+Fixed:
+- Improved invalid-token recovery in `twitch_audio_test.py` by attempting full token regeneration when token refresh fails before aborting the request.
+
+---
+
 ## [1.0.6] - 2026-03-21
 
 Added:

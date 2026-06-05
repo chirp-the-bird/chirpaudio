@@ -116,6 +116,10 @@ Template shape:
 
 Generate or refresh user tokens with get_oauth_token.py.
 
+Twitch user access tokens are short-lived, and the stored refresh token can occasionally stop working.
+When `--refresh` fails, run the full token generation command again to regenerate both the access token
+and refresh token. The script updates `twitch_tokens.json` in place for the specified app/token entry.
+
 Create/update token:
 
 ```bash
@@ -123,6 +127,8 @@ python get_oauth_token.py \
   --app-name chirpaudio \
   --token-name audiotest
 ```
+
+This full regeneration command may periodically be needed when token refreshing stops working.
 
 Refresh token:
 
@@ -137,6 +143,12 @@ Validate token:
 
 ```bash
 python test_oauth_token.py --app-name chirpaudio --token-name audiotest
+```
+
+If refresh fails, regenerate the token pair with:
+
+```bash
+python get_oauth_token.py --app-name chirpaudio --token-name audiotest
 ```
 
 ## Analyzer Usage
@@ -164,6 +176,25 @@ Example:
 ```bash
 python twitch_audio_test.py --vod-url https://www.twitch.tv/videos/123456789 --start-time 00:10:00 --sample-seconds 45
 ```
+
+## Local file mode
+
+```bash
+python twitch_audio_test.py --input-file <path> [--start-time HH:MM:SS] [--sample-seconds N] [--quality-analysis]
+```
+
+Use this mode for development, calibration, and offline analysis of local WAV or media files.
+
+## Quality diagnostics
+
+Optional quality diagnostics can be enabled with:
+
+```bash
+python twitch_audio_test.py <channel> --quality-analysis
+```
+
+This adds diagnostic output for clipping evidence, flat-top/limiting behavior, limiter pressure,
+stereo balance, and phase-cancellation risk.
 
 ## Output
 
@@ -236,11 +267,20 @@ ffmpeg -version
 - ffmpeg not installed or not on PATH.
 - Python package missing (requests/streamlink).
 
+If a live-stream request fails due to an invalid OAuth token, the analyzer now attempts:
+1. Token refresh via `get_oauth_token.py --refresh`
+2. Full token regeneration via `get_oauth_token.py`
+
+before exiting with an error.
+
 ## Project Files
 
 - VERSION: current app version string
 - RELEASE_NOTES.md: release history and unreleased changes
+- AUDIO_ANALYSIS.md: reference for loudness, clipping, limiter, stereo, and phase metrics
+- TEST_PLAN.md: Audacity-oriented plan for generating validation fixtures
 - .github/copilot-instructions.md: project constraints for cross-platform and deployment-safe changes
+- tests/: local audio fixture files for validating analyzer metrics and heuristics
 - www/: static web assets (meter config, SVG, images)
 
 ## Development Notes
